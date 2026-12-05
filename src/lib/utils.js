@@ -22,11 +22,5 @@ export function scrollToId(id) {
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
 }
 
-export function formatDate(iso) {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
 export const CELEBRATE_EVENT = 'favezyflix:celebrate';
 export const celebrate = () => window.dispatchEvent(new CustomEvent(CELEBRATE_EVENT));

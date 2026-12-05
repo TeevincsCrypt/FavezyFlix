@@ -9,7 +9,6 @@ import { cn, scrollToId } from '../../lib/utils';
 export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'collection', label: 'Collection' },
-  { id: 'archive', label: 'Previously On' },
   { id: 'character', label: 'Main Character' },
   { id: 'birthday', label: 'Birthday Special' },
   { id: 'coming-soon', label: 'Coming Soon' },

@@ -8,7 +8,6 @@ import Landing from './components/sections/Landing';
 import Navbar from './components/sections/Navbar';
 import Hero from './components/sections/Hero';
 import Collection from './components/sections/Collection';
-import TimelineArchive from './components/sections/TimelineArchive';
 import CharacterProfile from './components/sections/CharacterProfile';
 import BirthdaySpecial from './components/sections/BirthdaySpecial';
 import ComingSoon from './components/sections/ComingSoon';
@@ -68,9 +67,6 @@ function Experience() {
             </ErrorBoundary>
             <ErrorBoundary>
               <Collection onOpen={setMovieId} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <TimelineArchive />
             </ErrorBoundary>
             <ErrorBoundary>
               <CharacterProfile />

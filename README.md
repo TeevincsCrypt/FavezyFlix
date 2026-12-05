@@ -1,7 +1,7 @@
 # FAVEZYFLIX
 
 **A luxury cinematic birthday experience for Dr. Favezy ([@favezy](https://x.com/favezy)).**
-A premium streaming-platform-style site: logo ident, title screen, a hero "original", six hand-built movie posters, a timeline archive, a character profile, the Birthday Special episode with fireworks, a Coming Soon slate and a final scene.
+A premium streaming-platform-style site: logo ident, title screen, a hero "original", six hand-built movie posters, a character profile, the Birthday Special episode with fireworks, a Coming Soon slate and a final scene.
 
 Built with React, Vite, Tailwind CSS v4, Framer Motion and Lucide icons. It's a static site with no backend.
 
@@ -24,13 +24,8 @@ Deploy the `dist/` folder to any static host (Vercel, Netlify, Cloudflare Pages,
 | **Profile photo** | Save it as `public/images/favezy.jpg`, then set `profile.image: '/images/favezy.jpg'` |
 | **Age he's turning** ("SEASON 30: THE BIRTHDAY SPECIAL") | `src/config/site.js` → `birthday.nextAge` |
 | Soundtrack | `src/config/site.js` → `music.src` (e.g. `'/audio/theme.mp3'` in `public/audio/`) |
-| **Verified tweets** ("Previously on Favezy…") | `src/data/tweets.js` |
 | Movie titles, taglines, trailer beats | `src/data/movies.js` |
 | Coming Soon cards | `src/data/comingSoon.js` |
-
-### Adding tweets
-
-FAVEZYFLIX never invents tweets. Open each tweet on X yourself, then copy its exact text, date and URL into `src/data/tweets.js`, following the template in that file. Each verified tweet takes the place of one "In the vault" placeholder card, in order. Tweet images are optional; put them in `public/images/tweets/`.
 
 ### Images
 
@@ -54,13 +49,13 @@ FAVEZYFLIX never invents tweets. Open each tweet on X yourself, then copy its ex
 ```
 src/
   config/site.js          ← personal details (edit me)
-  data/                   ← movies, tweets, coming soon
+  data/                   ← movies, coming soon
   audio/                  ← original score engine + provider
   lib/                    ← helpers, persisted "library" state
   hooks/                  ← localStorage + modal behaviour
   components/
-    sections/             ← Loader, Landing, Navbar, Hero, Collection, TimelineArchive,
-                            CharacterProfile, BirthdaySpecial, ComingSoon, FinalScene, Footer
+    sections/             ← Loader, Landing, Navbar, Hero, Collection, CharacterProfile,
+                            BirthdaySpecial, ComingSoon, FinalScene, Footer
     movies/               ← MovieCard, MovieModal, TrailerPlayer
     posters/              ← six hand-built SVG posters
     effects/              ← ParticleField, Fireworks, confetti
