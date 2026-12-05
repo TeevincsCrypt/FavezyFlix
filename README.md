@@ -1,7 +1,7 @@
 # FAVEZYFLIX
 
 **A luxury cinematic birthday experience for Dr. Favezy ([@favezy](https://x.com/favezy)).**
-A premium streaming-platform-style site: logo ident, title screen, a hero "original", six hand-built movie posters, a character profile, the Birthday Special episode with fireworks, a Coming Soon slate and a final scene.
+A premium streaming-platform-style site: logo ident, title screen, a hero "original", six hand-built movie posters, a character profile, the Birthday Special episode with fireworks and a final scene.
 
 Built with React, Vite, Tailwind CSS v4, Framer Motion and Lucide icons. It's a static site with no backend.
 
@@ -25,7 +25,6 @@ Deploy the `dist/` folder to any static host (Vercel, Netlify, Cloudflare Pages,
 | **Age he's turning** ("SEASON 30: THE BIRTHDAY SPECIAL") | `src/config/site.js` → `birthday.nextAge` |
 | Soundtrack | `src/config/site.js` → `music.src` (e.g. `'/audio/theme.mp3'` in `public/audio/`) |
 | Movie titles, taglines, trailer beats | `src/data/movies.js` |
-| Coming Soon cards | `src/data/comingSoon.js` |
 
 ### Images
 
@@ -37,7 +36,7 @@ Deploy the `dist/` folder to any static host (Vercel, Netlify, Cloudflare Pages,
 - Cinematic loader → title screen → "Play the Birthday Special" (this also starts the music, which browser autoplay rules require).
 - **Original score** synthesised live with the Web Audio API, so no audio files or licensing are needed. It has a mute toggle and a volume slider, the volume is saved, and audio pauses when the tab is hidden.
 - Six SVG movie posters, each with its own art direction. Snap-scrolling carousels support touch, arrow buttons and the keyboard.
-- Movie detail modal with a working **title-card trailer player**, My List, Like and More Like This. List, likes and reminders are saved in `localStorage`.
+- Movie detail modal with a working **title-card trailer player**, My List, Like and More Like This. List and likes are saved in `localStorage`.
 - Birthday Special episode with per-letter title animation, fireworks (canvas), confetti and a line-by-line message reveal.
 - Character stats with animated bars. They're labelled as entertainment, not real measurements.
 - Final scene with a timed reveal and **Replay the Experience**, which restarts the whole show.
@@ -49,13 +48,13 @@ Deploy the `dist/` folder to any static host (Vercel, Netlify, Cloudflare Pages,
 ```
 src/
   config/site.js          ← personal details (edit me)
-  data/                   ← movies, coming soon
+  data/                   ← movies
   audio/                  ← original score engine + provider
   lib/                    ← helpers, persisted "library" state
   hooks/                  ← localStorage + modal behaviour
   components/
     sections/             ← Loader, Landing, Navbar, Hero, Collection, CharacterProfile,
-                            BirthdaySpecial, ComingSoon, FinalScene, Footer
+                            BirthdaySpecial, FinalScene, Footer
     movies/               ← MovieCard, MovieModal, TrailerPlayer
     posters/              ← six hand-built SVG posters
     effects/              ← ParticleField, Fireworks, confetti

@@ -5,6 +5,7 @@ import Fireworks from '../effects/Fireworks';
 import ParticleField from '../effects/ParticleField';
 import { fireConfetti } from '../effects/confetti';
 import { FMark } from '../ui/Logo';
+import Portrait from '../ui/Portrait';
 import { CELEBRATE_EVENT } from '../../lib/utils';
 import { seasonLabel, site } from '../../config/site';
 
@@ -36,6 +37,18 @@ function AnimatedTitle({ text, className, delay = 0 }) {
         </motion.span>
       ))}
     </span>
+  );
+}
+
+function GoldAvatar({ className }) {
+  return (
+    <div className={`relative ${className}`}>
+      <div aria-hidden="true" className="absolute -inset-4 rounded-full bg-gold/25 blur-2xl" />
+      <div aria-hidden="true" className="animate-rays absolute -inset-[6px] rounded-full [background:conic-gradient(from_0deg,#F3D99B,#9C7A3C,#FFF4D6,#D6AD60,#9C7A3C,#F3D99B)]" />
+      <div className="relative h-full w-full rounded-full bg-ink p-[3px]">
+        <Portrait variant="card" className="h-full w-full rounded-full" />
+      </div>
+    </div>
   );
 }
 
@@ -108,8 +121,12 @@ export default function BirthdaySpecial() {
           transition={{ delay: 0.3, duration: 1.2, ease }}
           className="relative mx-auto mt-14 max-w-3xl rounded-3xl bg-gradient-to-b from-gold/50 via-gold/10 to-gold/30 p-px shadow-[0_50px_120px_-40px_rgba(214,173,96,0.5)]"
         >
-          <div className="glass-dark rounded-[23px] px-6 py-10 sm:px-14 sm:py-14">
-            <span aria-hidden="true" className="text-gold absolute -top-7 left-1/2 -translate-x-1/2 font-serif text-8xl leading-none">“</span>
+          <div className={`glass-dark rounded-[23px] px-6 pb-10 sm:px-14 sm:pb-14 ${site.profile.image ? 'pt-12 sm:pt-14' : 'pt-10 sm:pt-14'}`}>
+            {site.profile.image ? (
+              <GoldAvatar className="mx-auto mb-9 h-28 w-28 sm:h-32 sm:w-32" />
+            ) : (
+              <span aria-hidden="true" className="text-gold absolute -top-7 left-1/2 -translate-x-1/2 font-serif text-8xl leading-none">“</span>
+            )}
             <div className="space-y-6">
               {MESSAGE.map((line, i) => (
                 <motion.p

@@ -11,7 +11,6 @@ export const NAV_LINKS = [
   { id: 'collection', label: 'Collection' },
   { id: 'character', label: 'Main Character' },
   { id: 'birthday', label: 'Birthday Special' },
-  { id: 'coming-soon', label: 'Coming Soon' },
 ];
 
 export default function Navbar() {

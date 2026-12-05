@@ -10,7 +10,6 @@ import Hero from './components/sections/Hero';
 import Collection from './components/sections/Collection';
 import CharacterProfile from './components/sections/CharacterProfile';
 import BirthdaySpecial from './components/sections/BirthdaySpecial';
-import ComingSoon from './components/sections/ComingSoon';
 import FinalScene from './components/sections/FinalScene';
 import Footer from './components/sections/Footer';
 import MovieModal from './components/movies/MovieModal';
@@ -73,9 +72,6 @@ function Experience() {
             </ErrorBoundary>
             <ErrorBoundary>
               <BirthdaySpecial />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <ComingSoon />
             </ErrorBoundary>
             <ErrorBoundary>
               <FinalScene onReplay={replay} />

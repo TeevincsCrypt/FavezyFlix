@@ -16,7 +16,7 @@ export function useLocalStorage(key, initial) {
   return [value, update];
 }
 
-/** A persisted set of ids (My List, likes, reminders). */
+/** A persisted set of ids (My List, likes). */
 export function useIdSet(key) {
   const [ids, setIds] = useLocalStorage(key, []);
   const has = useCallback((id) => ids.includes(id), [ids]);

@@ -16,13 +16,12 @@ export const site = {
     xUrl: 'https://x.com/favezy',
 
     /**
-     * Profile photo (portrait orientation works best, ~1200px tall).
-     * 1. Save a photo you have permission to use to: public/images/favezy.jpg
-     * 2. Change this value to '/images/favezy.jpg'
-     * While this is null, an original gold monogram crest is shown instead,
-     * so no image ever appears broken.
+     * Profile photo, used in the hero, nav avatar, character card,
+     * Birthday Special and final scene. Replace public/images/favezy.jpg to change it
+     * (a larger square image, 800px+, looks sharper). Set to null to show the
+     * gold monogram crest instead; the crest also appears if the photo fails to load.
      */
-    image: null,
+    image: '/images/favezy.jpg',
 
     /**
      * Short biography shown in "Meet the Main Character".

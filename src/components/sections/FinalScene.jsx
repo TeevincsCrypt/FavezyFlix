@@ -2,6 +2,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
 import ParticleField from '../effects/ParticleField';
+import Portrait from '../ui/Portrait';
 import { site } from '../../config/site';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -26,6 +27,20 @@ export default function FinalScene({ onReplay }) {
         >
           EVERY LEGEND DESERVES A SPECIAL EPISODE.
         </motion.p>
+
+        {site.profile.image && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={shown ? { opacity: 1, scale: 1 } : {}}
+            transition={{ delay: 1.6, duration: 1.8, ease }}
+            className="relative mt-10 h-24 w-24 sm:h-28 sm:w-28"
+          >
+            <div aria-hidden="true" className="absolute -inset-5 rounded-full bg-gold/25 blur-2xl" />
+            <div className="relative h-full w-full rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark p-[2px]">
+              <Portrait variant="card" className="h-full w-full rounded-full" />
+            </div>
+          </motion.div>
+        )}
 
         <motion.h2
           id="finale-title"
