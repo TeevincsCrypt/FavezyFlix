@@ -5,7 +5,7 @@ import Button from '../ui/Button';
 import { FMark } from '../ui/Logo';
 import Portrait from '../ui/Portrait';
 import ParticleField from '../effects/ParticleField';
-import { celebrate, scrollToId } from '../../lib/utils';
+import { useRouter } from '../../lib/router';
 import { seasonLabel, site } from '../../config/site';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -20,10 +20,8 @@ export default function Hero({ onMoreInfo }) {
   const contentY = useTransform(progress, [0, 1], [0, 140]);
   const contentOpacity = useTransform(progress, [0, 0.55], [1, 0]);
 
-  const watchSpecial = () => {
-    scrollToId('birthday');
-    setTimeout(celebrate, 1100);
-  };
+  const { go } = useRouter();
+  const watchSpecial = () => go('birthday');
 
   return (
     <section id="home" ref={ref} aria-labelledby="hero-title" className="grain relative flex min-h-[100svh] items-end overflow-hidden bg-ink">
@@ -61,7 +59,7 @@ export default function Hero({ onMoreInfo }) {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className={`relative z-10 w-full px-5 pb-16 sm:px-10 sm:pb-24 lg:px-14 lg:pt-28 lg:pb-28 ${site.profile.image ? 'pt-[calc(min(56vw,300px)+7.5rem)]' : 'pt-28'}`}
+        className={`relative z-10 w-full px-5 pb-32 sm:px-10 sm:pb-32 lg:px-14 lg:pt-28 lg:pb-32 ${site.profile.image ? 'pt-[calc(min(56vw,300px)+7.5rem)]' : 'pt-28'}`}
       >
         <div className="max-w-3xl">
           <motion.p
@@ -121,27 +119,12 @@ export default function Hero({ onMoreInfo }) {
             </Button>
           </motion.div>
 
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 1 }} className="mt-6 text-xs text-mute">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 1 }} className="mt-6 hidden text-xs text-mute sm:block">
             Starring <span className="text-white/90">{site.profile.displayName}</span> · Genres: Crypto, Comedy, Main Character Energy
           </motion.p>
         </div>
       </motion.div>
 
-      {/* scroll cue */}
-      <motion.button
-        type="button"
-        onClick={() => scrollToId('collection')}
-        aria-label="Scroll to the Favezy Collection"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.2 }}
-        className="absolute right-5 bottom-6 z-10 hidden flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-white/50 transition hover:text-white sm:right-10 md:flex lg:right-14"
-      >
-        SCROLL
-        <span className="relative h-10 w-px overflow-hidden bg-white/20">
-          <span className="animate-scan absolute inset-x-0 h-1/2 bg-gold" />
-        </span>
-      </motion.button>
     </section>
   );
 }

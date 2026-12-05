@@ -12,7 +12,7 @@ export default function FinalScene({ onReplay }) {
   const shown = useInView(ref, { once: true, amount: 0.55 });
 
   return (
-    <section id="finale" ref={ref} aria-labelledby="finale-title" className="relative grid min-h-[100svh] place-items-center overflow-hidden bg-black px-6 py-24 text-center">
+    <section id="finale" ref={ref} aria-labelledby="finale-title" className="relative grid min-h-[100svh] place-items-center overflow-hidden bg-black px-6 pt-24 pb-32 text-center">
       <motion.div aria-hidden="true" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 4 }}>
         <ParticleField density={0.8} speed={0.45} maxSize={2.4} />
         <div className="absolute top-1/2 left-1/2 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-[140px]" />

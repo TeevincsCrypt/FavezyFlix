@@ -4,43 +4,22 @@ import { Menu, X } from 'lucide-react';
 import Logo from '../ui/Logo';
 import AudioControls from '../ui/AudioControls';
 import Portrait from '../ui/Portrait';
-import { cn, scrollToId } from '../../lib/utils';
+import { PAGES, useRouter } from '../../lib/router';
+import { cn } from '../../lib/utils';
 
-export const NAV_LINKS = [
-  { id: 'home', label: 'Home' },
-  { id: 'collection', label: 'Collection' },
-  { id: 'character', label: 'Main Character' },
-  { id: 'birthday', label: 'Birthday Special' },
-];
+export const NAV_LINKS = PAGES.map(({ id, label }) => ({ id, label }));
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('home');
+  const { page, go: navigate } = useRouter();
+  const active = page.id;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // highlight the section currently on screen
-  useEffect(() => {
-    const ids = [...NAV_LINKS.map((l) => l.id), 'finale'];
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -51,13 +30,8 @@ export default function Navbar() {
   }, [open]);
 
   const go = (id) => {
-    if (open) {
-      // let the mobile menu collapse first, otherwise the layout shift cancels the smooth scroll
-      setOpen(false);
-      setTimeout(() => scrollToId(id), 420);
-    } else {
-      scrollToId(id);
-    }
+    setOpen(false);
+    navigate(id);
   };
 
   return (
@@ -68,7 +42,7 @@ export default function Navbar() {
       )}
     >
       <nav aria-label="Main" className="mx-auto flex h-16 items-center gap-6 px-5 sm:px-10 lg:h-[70px] lg:px-14">
-        <button type="button" onClick={() => go('home')} aria-label="FAVEZYFLIX, back to top" className="shrink-0">
+        <button type="button" onClick={() => go('home')} aria-label="FAVEZYFLIX home" className="shrink-0">
           <Logo className="text-[28px] sm:text-[32px]" underline={false} />
         </button>
 
@@ -78,7 +52,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => go(l.id)}
-                aria-current={active === l.id ? 'true' : undefined}
+                aria-current={active === l.id ? 'page' : undefined}
                 className={cn(
                   'relative rounded px-3 py-2 text-sm transition-colors',
                   active === l.id ? 'font-semibold text-white' : 'text-white/70 hover:text-white',

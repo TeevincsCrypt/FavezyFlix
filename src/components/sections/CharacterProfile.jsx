@@ -15,11 +15,11 @@ const STATS = [
 
 export default function CharacterProfile() {
   return (
-    <section id="character" aria-labelledby="character-title" className="relative overflow-hidden bg-ink py-20 sm:py-28">
+    <section id="character" aria-labelledby="character-title" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink pt-28 pb-32 sm:pt-32 sm:pb-36">
       <div aria-hidden="true" className="absolute top-1/3 left-[-10%] h-[50vh] w-[50vw] rounded-full bg-gold/10 blur-[140px]" />
       <div aria-hidden="true" className="absolute right-[-10%] bottom-0 h-[40vh] w-[40vw] rounded-full bg-flix/10 blur-[140px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-14">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-14">
         {/* character card */}
         <motion.div
           initial={{ opacity: 0, x: -40, rotate: -2 }}

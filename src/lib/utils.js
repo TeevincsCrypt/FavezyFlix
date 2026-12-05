@@ -11,16 +11,3 @@ export function seeded(seed = 1) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-/** Smooth-scroll to a section id, respecting the fixed navbar. */
-export function scrollToId(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const offset = id === 'home' ? 0 : parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-  const top = el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
-}
-
-export const CELEBRATE_EVENT = 'favezyflix:celebrate';
-export const celebrate = () => window.dispatchEvent(new CustomEvent(CELEBRATE_EVENT));

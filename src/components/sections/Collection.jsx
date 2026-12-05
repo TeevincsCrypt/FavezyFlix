@@ -10,7 +10,7 @@ export default function Collection({ onOpen }) {
   const saved = movies.filter((m) => myList.has(m.id));
 
   return (
-    <section id="collection" aria-labelledby="collection-title" className="relative bg-ink pt-12 sm:pt-16">
+    <section id="collection" aria-labelledby="collection-title" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-ink pt-24 pb-24 sm:pt-28">
       <div className="px-5 sm:px-10 lg:px-14">
         <SectionHeading
           id="collection-title"

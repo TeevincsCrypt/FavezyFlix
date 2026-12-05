@@ -6,7 +6,6 @@ import ParticleField from '../effects/ParticleField';
 import { fireConfetti } from '../effects/confetti';
 import { FMark } from '../ui/Logo';
 import Portrait from '../ui/Portrait';
-import { CELEBRATE_EVENT } from '../../lib/utils';
 import { seasonLabel, site } from '../../config/site';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -70,14 +69,8 @@ export default function BirthdaySpecial() {
     return () => clearTimeout(t);
   }, [firstReveal]);
 
-  // hero "Watch Birthday Special" triggers this
-  useEffect(() => {
-    window.addEventListener(CELEBRATE_EVENT, party);
-    return () => window.removeEventListener(CELEBRATE_EVENT, party);
-  }, []);
-
   return (
-    <section id="birthday" ref={ref} aria-labelledby="birthday-title" className="grain relative isolate overflow-hidden bg-[#050403] py-24 sm:py-32">
+    <section id="birthday" ref={ref} aria-labelledby="birthday-title" className="grain relative isolate overflow-hidden flex min-h-[100svh] items-center bg-[#050403] pt-28 pb-32 sm:pt-32 sm:pb-36">
       {/* cinematic lighting */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(214,173,96,0.32),transparent_55%)]" />
@@ -87,7 +80,7 @@ export default function BirthdaySpecial() {
       <ParticleField density={1.3} speed={1.1} maxSize={2.6} className="-z-10" />
       <Fireworks ref={fireworks} active={inView} className="-z-10" />
 
-      <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-10">
+      <div className="relative mx-auto w-full max-w-5xl px-5 text-center sm:px-10">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

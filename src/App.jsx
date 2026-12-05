@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { AudioProvider, useAudio } from './audio/AudioProvider';
 import { LibraryProvider } from './lib/LibraryProvider';
+import { RouterProvider, useRouter } from './lib/router';
+import PageNav from './components/ui/PageNav';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import Loader from './components/sections/Loader';
 import Landing from './components/sections/Landing';
@@ -14,17 +16,54 @@ import FinalScene from './components/sections/FinalScene';
 import Footer from './components/sections/Footer';
 import MovieModal from './components/movies/MovieModal';
 
-/** phase: 'loading' → 'landing' → 'show' */
+const PAGE_COMPONENTS = {
+  home: ({ openMovie }) => <Hero onMoreInfo={() => openMovie('prince-of-bnb')} />,
+  collection: ({ openMovie }) => <Collection onOpen={openMovie} />,
+  character: () => <CharacterProfile />,
+  birthday: () => <BirthdaySpecial />,
+  finale: ({ replay }) => (
+    <>
+      <FinalScene onReplay={replay} />
+      <Footer />
+    </>
+  ),
+};
+
+const pageTransition = {
+  initial: { opacity: 0, scale: 1.02, filter: 'blur(8px)' },
+  animate: { opacity: 1, scale: 1, filter: 'blur(0px)', transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  exit: { opacity: 0, scale: 0.98, filter: 'blur(6px)', transition: { duration: 0.35, ease: [0.65, 0, 0.35, 1] } },
+};
+
+/** phase: 'loading' → 'landing' → 'show'. In the show, one page (episode) is on screen at a time. */
 function Experience() {
   const [phase, setPhase] = useState('loading');
   const [run, setRun] = useState(0); // remounts the show on replay so every animation plays again
   const [movieId, setMovieId] = useState(null);
   const { start } = useAudio();
+  const { page, prev, next, go } = useRouter();
 
   // lock page scroll until the show starts
   useEffect(() => {
     document.body.style.overflow = phase === 'show' ? '' : 'hidden';
   }, [phase]);
+
+  // a dialog never carries over to another page
+  useEffect(() => setMovieId(null), [page]);
+
+  // ← / → move between episodes (ignored while typing, in a carousel or with a dialog open)
+  useEffect(() => {
+    if (phase !== 'show') return;
+    const onKey = (e) => {
+      if (movieId || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target;
+      if (t instanceof HTMLElement && t.closest('input, textarea, [role="region"], [role="dialog"]')) return;
+      if (e.key === 'ArrowRight' && next) go(next.id);
+      if (e.key === 'ArrowLeft' && prev) go(prev.id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase, movieId, next, prev, go]);
 
   const finishLoading = useCallback(() => setPhase((p) => (p === 'loading' ? 'landing' : p)), []);
 
@@ -38,10 +77,12 @@ function Experience() {
     setMovieId(null);
     setPhase('loading');
     setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      go('home');
       setRun((r) => r + 1);
     }, 600);
-  }, []);
+  }, [go]);
+
+  const Page = PAGE_COMPONENTS[page.id];
 
   return (
     <>
@@ -61,23 +102,15 @@ function Experience() {
         <div key={run}>
           <Navbar />
           <main id="main">
-            <ErrorBoundary>
-              <Hero onMoreInfo={() => setMovieId('prince-of-bnb')} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <Collection onOpen={setMovieId} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <CharacterProfile />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <BirthdaySpecial />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <FinalScene onReplay={replay} />
-            </ErrorBoundary>
+            <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
+              <motion.div key={page.id} {...pageTransition}>
+                <ErrorBoundary>
+                  <Page openMovie={setMovieId} replay={replay} />
+                </ErrorBoundary>
+              </motion.div>
+            </AnimatePresence>
           </main>
-          <Footer />
+          <PageNav />
           <ErrorBoundary silent>
             <MovieModal movieId={movieId} onClose={() => setMovieId(null)} onSwitch={setMovieId} />
           </ErrorBoundary>
@@ -92,7 +125,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AudioProvider>
         <LibraryProvider>
-          <Experience />
+          <RouterProvider>
+            <Experience />
+          </RouterProvider>
         </LibraryProvider>
       </AudioProvider>
     </MotionConfig>

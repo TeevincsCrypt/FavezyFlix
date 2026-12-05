@@ -33,6 +33,7 @@ Deploy the `dist/` folder to any static host (Vercel, Netlify, Cloudflare Pages,
 
 ## Features
 
+- **Page by page**, like episodes: Home → Collection → Main Character → Birthday Special → Finale. Each page has its own URL (`/collection`, `/main-character`, `/birthday-special`, `/finale`), with cinematic page transitions, a Next Episode bar, ← / → keyboard shortcuts and working browser back/forward. `vercel.json` rewrites every path to the app.
 - Cinematic loader → title screen → "Play the Birthday Special" (this also starts the music, which browser autoplay rules require).
 - **Original score** synthesised live with the Web Audio API, so no audio files or licensing are needed. It has a mute toggle and a volume slider, the volume is saved, and audio pauses when the tab is hidden.
 - Six SVG movie posters, each with its own art direction. Snap-scrolling carousels support touch, arrow buttons and the keyboard.
@@ -50,7 +51,7 @@ src/
   config/site.js          ← personal details (edit me)
   data/                   ← movies
   audio/                  ← original score engine + provider
-  lib/                    ← helpers, persisted "library" state
+  lib/                    ← router, helpers, persisted "library" state
   hooks/                  ← localStorage + modal behaviour
   components/
     sections/             ← Loader, Landing, Navbar, Hero, Collection, CharacterProfile,
